@@ -8,7 +8,7 @@ package com.mycompany.tugasmandiripbo;
  *
  * @author DIYA NAURA ALIFA
  */
-public class TugasmandiriPBO {
+public abstract class TugasmandiriPBO {
 
     protected String namaBarang;
     protected String kategori;
@@ -73,22 +73,6 @@ public class TugasmandiriPBO {
         System.out.println("Lokasi          : " + getLokasi());
         System.out.println("Status          : " + getStatus());
     }
+    abstract void tampilkanJenisBarang();
     
-    
-    public static void main(String[] args){
-   
-        BarangHilang barang1 = new BarangHilang(
-        "Dompet",
-        "Barang Pribadi",
-        "Gedung Ilmu Komputer",
-        "Hilang",
-        "Naura"
-    );
-        
-        barang1.tampilkanInformasi();
-        System.out.println();
-        barang1.setStatus("Ditemukan");
-        System.out.println();
-        barang1.tampilkanInformasi();
-    }
 }
