@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.tugasmandiripbo;
-
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 /**
  *
  * @author DIYA NAURA ALIFA
@@ -58,6 +60,40 @@ KategoriBarang kategori2 = new KategoriBarang("Barang Pribadi");
         } finally {
             System.out.println("Proses validasi selesai.");
         }
+     System.out.println();
+
+ArrayList<BarangHilang> daftarBarang = new ArrayList<>();
+
+daftarBarang.add((BarangHilang) barang1);
+
+System.out.println("Data barang berhasil ditambahkan ke ArrayList.");
+System.out.println("Jumlah barang: " + daftarBarang.size());  
+System.out.println("Nama barang pertama: " + daftarBarang.get(0).getNamaBarang());
+
+daftarBarang.remove(0);
+
+System.out.println("Data barang berhasil dihapus.");
+System.out.println("Jumlah barang sekarang: " + daftarBarang.size());
+
+HashMap<String, TugasmandiriPBO> dataBarangMap = new HashMap<>();
+
+dataBarangMap.put("BRG001", barang1);
+
+System.out.println();
+System.out.println("Data barang berhasil ditambahkan ke HashMap.");
+System.out.println("Jumlah data: " + dataBarangMap.size());
+
+TugasmandiriPBO barangDicari = dataBarangMap.get("BRG001");
+
+System.out.println("Barang dengan kode BRG001:");
+barangDicari.tampilkanInformasi();
+
+System.out.println();
+
+dataBarangMap.remove("BRG001");
+
+System.out.println("Data barang berhasil dihapus dari HashMap.");
+System.out.println("Jumlah data sekarang: " + dataBarangMap.size());
     }
 }
     
