@@ -1,0 +1,4 @@
+Nama Barang : Dompet
+Kategori : Barang Pribadi
+Lokasi : Gedung Ilmu Komputer
+Status : Ditemukan

@@ -3,12 +3,14 @@
  */
 
 package com.mycompany.tugasmandiripbo;
+import java.io.Serializable;
 
 /**
  *
  * @author DIYA NAURA ALIFA
  */
-public abstract class TugasmandiriPBO {
+public abstract class TugasmandiriPBO implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     protected String namaBarang;
     protected String kategori;

@@ -6,6 +6,15 @@ package com.mycompany.tugasmandiripbo;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.io.FileWriter;
+import java.io.FileReader;
+import java.io.BufferedWriter;
+import java.io.BufferedReader;
+import java.io.FileOutputStream;
+import java.io.FileInputStream;
+import java.io.ObjectOutputStream;
+import java.io.ObjectInputStream;
+import java.io.IOException;
 /**
  *
  * @author DIYA NAURA ALIFA
@@ -60,6 +69,55 @@ KategoriBarang kategori2 = new KategoriBarang("Barang Pribadi");
         } finally {
             System.out.println("Proses validasi selesai.");
         }
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("data_barang.txt"))) {
+
+    writer.write("Nama Barang : " + barang1.getNamaBarang());
+    writer.newLine();
+    writer.write("Kategori : " + barang1.getKategori());
+    writer.newLine();
+    writer.write("Lokasi : " + barang1.getLokasi());
+    writer.newLine();
+    writer.write("Status : " + barang1.getStatus());
+    writer.newLine();
+
+    System.out.println("Data barang berhasil disimpan ke file teks.");
+
+} catch (IOException e) {
+    System.out.println("Gagal menyimpan file: " + e.getMessage());
+}
+        try (BufferedReader reader = new BufferedReader(new FileReader("data_barang.txt"))) {
+
+    String baris;
+
+    System.out.println("\nIsi File Data Barang:");
+
+    while ((baris = reader.readLine()) != null) {
+        System.out.println(baris);
+    }
+
+} catch (IOException e) {
+    System.out.println("Gagal membaca file: " + e.getMessage());
+}
+        try (ObjectOutputStream output = new ObjectOutputStream(
+        new FileOutputStream("barang.ser"))) {
+
+    output.writeObject(barang1);
+    System.out.println("Objek barang berhasil disimpan.");
+
+} catch (IOException e) {
+    System.out.println("Gagal menyimpan objek: " + e.getMessage());
+}
+     try (ObjectInputStream input = new ObjectInputStream(
+        new FileInputStream("barang.ser"))) {
+
+    BarangHilang barangHasilBaca = (BarangHilang) input.readObject();
+
+    System.out.println("\nData hasil Deserialization:");
+    barangHasilBaca.tampilkanInformasi();
+
+} catch (IOException | ClassNotFoundException e) {
+    System.out.println("Gagal membaca objek: " + e.getMessage());
+}   
      System.out.println();
 
 ArrayList<BarangHilang> daftarBarang = new ArrayList<>();

@@ -5,13 +5,14 @@
 package com.mycompany.tugasmandiripbo;
 import java.util.List;
 import java.util.ArrayList;
+import java.io.Serializable;
 
 /**
  *
  * @author DIYA NAURA ALIFA
  */
-public class BarangHilang extends TugasmandiriPBO implements Pelaporan{
-
+public class BarangHilang extends TugasmandiriPBO implements Pelaporan, Serializable {
+    private static final long serialVersionUID = 1L;
     private String namaPelapor;
     private Pelapor pelapor;
     private List<KategoriBarang> daftarKategori = new ArrayList<>();

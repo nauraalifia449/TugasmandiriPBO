@@ -3,8 +3,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package com.mycompany.tugasmandiripbo;
+import java.io.Serializable;
 
-public class KategoriBarang {
+public class KategoriBarang implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private String namaKategori;
 
